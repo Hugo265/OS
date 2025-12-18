@@ -1,17 +1,25 @@
 package com.os.simulator;
 
 import com.os.simulator.core.PCB;
-import com.os.simulator.enums.ProcessState;
+import com.os.simulator.deadlock.BankersAlgorithm;
 import com.os.simulator.enums.ResourceType;
 import com.os.simulator.scheduler.RoundRobinScheduler;
 import com.os.simulator.sync.ProcessSync;
-import com.os.simulator.deadlock.BankersAlgorithm;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * 操作系统模拟器主类
+ * 提供了一个交互式的界面，用于演示各种操作系统概念
+ * 包括进程调度、同步机制、死锁避免等
+ */
 public class Main {
+    /**
+     * 程序入口点
+     * @param args 命令行参数
+     */
     public static void main(String[] args) {
         System.out.println("========================================");
         System.out.println("    操作系统进程管理模拟器");
@@ -54,7 +62,10 @@ public class Main {
         }
     }
 
-    // RR调度器演示
+    /**
+     * RR调度器演示
+     * 演示轮转调度算法的工作原理
+     */
     private static void demonstrateRRScheduler() {
         System.out.println("\n========== RR调度器演示 ==========\n");
 
@@ -87,7 +98,10 @@ public class Main {
         scheduler.displaySchedulingInfo();
     }
 
-    // 信号量演示
+    /**
+     * 信号量演示
+     * 演示信号量在进程同步中的应用
+     */
     private static void demonstrateSemaphore() {
         System.out.println("\n========== 信号量同步演示 ==========\n");
 
@@ -122,7 +136,10 @@ public class Main {
         sync.displayAllSemaphores();
     }
 
-    // 银行家算法演示
+    /**
+     * 银行家算法演示
+     * 演示银行家算法如何避免死锁
+     */
     private static void demonstrateBankersAlgorithm() {
         System.out.println("\n========== 银行家算法演示 ==========\n");
 
@@ -216,7 +233,10 @@ public class Main {
         banker.detectDeadlock();
     }
 
-    // 综合演示
+    /**
+     * 综合演示
+     * 演示多个操作系统组件协同工作的场景
+     */
     private static void comprehensiveDemo() {
         System.out.println("\n========== 综合演示 ==========\n");
         System.out.println("演示场景: 多进程协作与资源管理\n");

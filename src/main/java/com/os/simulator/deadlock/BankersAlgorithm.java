@@ -3,18 +3,36 @@ package com.os.simulator.deadlock;
 import com.os.simulator.core.PCB;
 import com.os.simulator.core.Resource;
 import com.os.simulator.enums.ResourceType;
-import java.util.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 银行家算法实现类
+ * 用于避免死锁的安全资源分配算法
+ * 通过预先检查资源分配的安全性来防止系统进入不安全状态
+ */
 public class BankersAlgorithm {
+    /** 系统中的所有资源 */
     private Map<ResourceType, Resource> resources;
+    
+    /** 系统中的所有进程 */
     private List<PCB> processes;
 
+    /**
+     * 构造函数，初始化银行家算法所需的数据结构
+     */
     public BankersAlgorithm() {
         this.resources = new HashMap<>();
         this.processes = new ArrayList<>();
     }
 
-    // 初始化系统资源
+    /**
+     * 初始化系统资源
+     * @param resourceMap 资源类型与数量的映射关系
+     */
     public void initializeResources(Map<ResourceType, Integer> resourceMap) {
         for (Map.Entry<ResourceType, Integer> entry : resourceMap.entrySet()) {
             resources.put(entry.getKey(), new Resource(entry.getKey(), entry.getValue()));
@@ -23,13 +41,21 @@ public class BankersAlgorithm {
         displayResources();
     }
 
-    // 添加进程
+    /**
+     * 添加进程到系统中
+     * @param process 要添加的进程
+     */
     public void addProcess(PCB process) {
         processes.add(process);
         System.out.println("[银行家算法] 添加进程: " + process.getName());
     }
 
-    // 请求资源
+    /**
+     * 进程请求资源
+     * @param process 请求资源的进程
+     * @param request 请求的资源类型与数量映射
+     * @return 如果资源分配成功返回true，否则返回false
+     */
     public boolean requestResources(PCB process, Map<ResourceType, Integer> request) {
         System.out.println("\n[银行家算法] 进程 " + process.getName() + " 请求资源");
 
@@ -89,7 +115,11 @@ public class BankersAlgorithm {
         }
     }
 
-    // 安全性算法
+    /**
+     * 安全性检查算法
+     * 检查当前系统状态是否为安全状态
+     * @return 如果系统处于安全状态返回true，否则返回false
+     */
     private boolean isSafeState() {
         System.out.println("\n  [安全性检查] 开始检查系统状态");
 
@@ -167,7 +197,11 @@ public class BankersAlgorithm {
         return true;
     }
 
-    // 释放资源
+    /**
+     * 进程释放资源
+     * @param process 释放资源的进程
+     * @param release 释放的资源类型与数量映射
+     */
     public void releaseResources(PCB process, Map<ResourceType, Integer> release) {
         System.out.println("\n[银行家算法] 进程 " + process.getName() + " 释放资源");
 
@@ -186,7 +220,9 @@ public class BankersAlgorithm {
         displayResources();
     }
 
-    // 显示资源状态
+    /**
+     * 显示系统资源状态
+     */
     public void displayResources() {
         System.out.println("\n  系统资源状态:");
         for (Resource resource : resources.values()) {
@@ -194,7 +230,10 @@ public class BankersAlgorithm {
         }
     }
 
-    // 显示分配矩阵
+    /**
+     * 显示资源分配矩阵
+     * 展示各进程的资源分配情况和需求情况
+     */
     public void displayAllocationMatrix() {
         System.out.println("\n  资源分配矩阵:");
         System.out.println("  " + String.format("%-10s", "进程"));
@@ -219,7 +258,11 @@ public class BankersAlgorithm {
         System.out.println();
     }
 
-    // 死锁检测
+    /**
+     * 死锁检测
+     * 通过安全性检查来判断系统是否存在死锁风险
+     * @return 可能发生死锁的进程列表
+     */
     public List<PCB> detectDeadlock() {
         System.out.println("\n[银行家算法] 执行死锁检测");
 
