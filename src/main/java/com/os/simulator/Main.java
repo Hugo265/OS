@@ -2,6 +2,8 @@ package com.os.simulator;
 
 import com.os.simulator.core.PCB;
 import com.os.simulator.deadlock.BankersAlgorithm;
+import com.os.simulator.device.disk.DiskAlgorithmType;
+import com.os.simulator.device.disk.DiskScheduler;
 import com.os.simulator.enums.ResourceType;
 import com.os.simulator.scheduler.RoundRobinScheduler;
 import com.os.simulator.sync.ProcessSync;
@@ -34,7 +36,10 @@ public class Main {
             System.out.println("2. 信号量同步演示");
             System.out.println("3. 银行家算法演示");
             System.out.println("4. 综合演示");
+            System.out.println("5. 磁盘调度算法演示");
+            System.out.println("6. 综合演示");
             System.out.println("0. 退出");
+
             System.out.print("请选择: ");
 
             int choice = scanner.nextInt();
@@ -50,6 +55,12 @@ public class Main {
                     demonstrateBankersAlgorithm();
                     break;
                 case 4:
+                    comprehensiveDemo();
+                    break;
+                case 5:
+                    demonstrateDiskScheduling();
+                    break;
+                case 6:
                     comprehensiveDemo();
                     break;
                 case 0:
@@ -293,5 +304,29 @@ public class Main {
         scheduler.displaySchedulingInfo();
         sync.displayAllSemaphores();
         banker.displayAllocationMatrix();
+    }
+
+
+    private static void demonstrateDiskScheduling() {
+        System.out.println("\n========== 磁盘调度算法演示 ==========\n");
+
+        // 默认初始磁头位置
+        int startTrack = 53;
+        DiskScheduler scheduler = new DiskScheduler(startTrack);
+
+        // 添加一组经典的测试数据 (例如: 98, 183, 37, 122, 14, 124, 65, 67)
+        int[] requests = {98, 183, 37, 122, 14, 124, 65, 67};
+        for (int req : requests) {
+            scheduler.addRequest(req);
+        }
+
+        System.out.println("演示数据已加载: [98, 183, 37, 122, 14, 124, 65, 67]");
+        System.out.println("初始磁头位置: " + startTrack);
+
+        // 依次演示所有算法
+        scheduler.execute(DiskAlgorithmType.FCFS);
+        scheduler.execute(DiskAlgorithmType.SSTF);
+        scheduler.execute(DiskAlgorithmType.SCAN);
+        scheduler.execute(DiskAlgorithmType.CSCAN);
     }
 }
